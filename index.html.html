@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MechForge – Mechanical Engineering Project Ideas</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#0f172a;--mut:#546275;--line:#d5dce5;--btn:#1e293b;--btnfg:#fff;--hot:#c2410c;--grid:rgba(51,65,85,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1118;--card:#121b26;--ink:#e6edf5;--mut:#93a1b4;--line:#273445;--btn:#cbd5e1;--btnfg:#0b1118;--hot:#fb923c;--grid:rgba(148,163,184,.07);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1118;--card:#121b26;--ink:#e6edf5;--mut:#93a1b4;--line:#273445;--btn:#cbd5e1;--btnfg:#0b1118;--hot:#fb923c;--grid:rgba(148,163,184,.07);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;color:var(--ink);font-family:Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:60}
+.mono{font-family:'JetBrains Mono',monospace}.mut{color:var(--mut)}.hot{color:var(--hot)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(15,23,42,.14);border-color:var(--hot)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:.25rem .7rem;border-radius:999px;font-size:.78rem;transition:all .15s}
+.chip:hover{border-color:var(--hot)}.chip.on{background:var(--btn);color:var(--btnfg);border-color:var(--btn)}
+.btn{background:var(--btn);color:var(--btnfg);border-radius:8px;padding:.55rem .9rem;font-weight:600;font-size:.88rem;display:inline-flex;gap:.4rem;align-items:center;transition:transform .12s,opacity .15s}
+.btn:hover{opacity:.9}.btn:active{transform:scale(.96)}.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.ov{position:fixed;inset:0;background:rgba(2,8,16,.6);z-index:50;display:flex;animation:f .2s}
+.pn{background:var(--card);color:var(--ink);border:1px solid var(--line);animation:u .25s ease-out}
+@keyframes f{from{opacity:0}}@keyframes u{from{transform:translateY(22px);opacity:0}}
+.sumview{position:fixed;inset:0;overflow:auto;background:#fff;color:#111;z-index:70;padding:1.5rem}
+@media print{.noprint{display:none!important}.sumview{position:static;overflow:visible}body::before{display:none}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<script>
+const {useState,useMemo,useEffect}=React;const html=htm.bind(React.createElement);
+const D=["CAD & Product Design","FEA & Structural Analysis","CFD & Thermal/Fluid Systems","Robotics & Mechatronics","Automotive & EV Systems","Manufacturing & 3D Printing","Renewable Energy Harvesting"];
+const L=["Mini-Project (2nd/3rd Year)","Final Year Capstone (B.E./B.Tech)","Research/Thesis (M.Tech)"],LS=["Mini","Capstone","M.Tech"];
+const TN={S:"SolidWorks",A:"ANSYS",H:"HyperMesh",M:"MATLAB/Simulink",R:"Arduino/Raspberry Pi",F:"Fusion 360"};
+const B=["Low Cost (Under ₹5,000)","Medium (₹5,000 – ₹15,000)","Simulation-Only (₹0)"];
+const tier=c=>c==0?2:c<5000?0:1,inr=c=>c==0?"₹0":"₹"+c.toLocaleString("en-IN");
+const RAW=[
+[0,0,"Foldable Ergonomic Laptop Stand","SF",1500,2,"Fixed laptop stands are bulky and give poor posture control.","Design a 5-position foldable stand under 400 g that carries 3 kg.","Four-bar linkage kinematics,Moment equilibrium,Ergonomics,DFM","PLA/PETG filament 300 g;M4 fasteners and washers;Rubber feet;Aluminium rod pivots","Sketch linkage and parametrise angles;Build assembly with motion study|Check pin shear and plate bending;Run tolerance stack-up|Print and assemble;Load-test each position for 24 h"],
+[0,1,"Modular Prosthetic Finger Mechanism","SF",4500,4,"Body-powered prostheses are costly and heavy for low-income users.","Create a tendon-driven 3-phalanx finger with 40 N pinch force.","Tendon-driven kinematics,Mechanical advantage,Material selection,Biomechanics","PETG/TPU filament;Nylon tendon cord;Torsion springs;SG90 servo for test rig;Fasteners","Study finger joint range of motion;Model phalanges and pulley routing|Simulate tendon force vs joint torque;Check static stress on joints|Print and assemble;Measure pinch force with a load cell"],
+[0,2,"Design-for-Assembly Redesign of a Gearbox Housing","SA",0,4,"Multi-part housings raise assembly time and sealing failures.","Cut part count by 30% using Boothroyd–Dewhurst DFA scoring.","DFMA,Tolerance analysis,Casting design rules,Stiffness","CAD workstation;Reference gearbox drawings;DFA scoring worksheet","Reverse-engineer baseline and score DFA;Consolidate parts and add self-locating features|Compare stiffness and natural frequency by FEA;Run Monte Carlo tolerance stack-ups|Document the savings;Cost the redesign against baseline"],
+[1,0,"Stress Concentration in Plates with Holes","A",0,2,"Holes and notches cause early failure but are often over-designed.","Quantify Kt for circular, elliptical and slotted holes and compare with Peterson charts.","Stress concentration,Hooke’s law,Mesh convergence,Stress flow","PC with ANSYS Mechanical;Peterson’s Kt charts","Define plate geometry and loading;Choose hole shapes and sizes|Mesh with refinement near the hole;Plot Kt vs d/w|Compare with analytical Kt;Report error per shape"],
+[1,1,"Topology-Optimised Lightweight Bracket","SAH",3500,4,"Brackets are over-built, adding mass and material cost.","Cut mass by 35% while keeping a safety factor ≥ 2.","Topology optimisation,Von Mises stress,Load paths,AM design rules","PLA/Nylon print 200 g;M6 bolts;Dial gauge;Mild-steel test fixture","Define design space and load cases;Set mass-reduction target|Run topology optimisation;Smooth the CAD and re-verify stress|3D print the bracket;Load-test against baseline and compare deflection"],
+[1,2,"Fatigue Life Prediction of a Composite Leaf Spring","AH",0,5,"Steel leaf springs are heavy and composite fatigue behaviour is poorly predicted.","Predict the life of a glass/epoxy leaf spring using ply-level damage models.","Fatigue (S-N),Classical laminate theory,Tsai-Wu failure,Mass reduction","ANSYS ACP licence;Material data sheets;32 GB workstation","Select layup and extract ply properties;Model in ACP with leaf geometry|Run static then fatigue load cycles;Study ply-angle sensitivity|Validate with published S-N data;Write up the sensitivity analysis"],
+[2,0,"Pin-Fin Heat Sink Optimisation","A",0,2,"Electronics overheat when heat sinks are poorly proportioned.","Find fin pitch and height that minimise thermal resistance for a 20 W chip.","Conduction and convection,Fin efficiency,Reynolds number,Pressure drop","PC with ANSYS Fluent;Reference chip datasheet","Parametrise fin geometry;Define boundary conditions|Run conjugate heat transfer for 6 designs;Compare Rth and pressure drop|Pick the best design;Cross-check with fin theory"],
+[2,1,"Drag Reduction of a Hatchback with Add-ons","SA",0,3,"Drag takes a large share of highway fuel consumption.","Cut Cd by 5% using a diffuser, spoiler and under-body panels.","External aerodynamics,k-ω SST turbulence,Flow separation,Downforce","PC with ANSYS Fluent;Simplified hatchback CAD","Prepare simplified car CAD;Add candidate devices|Mesh with inflation layers;Run steady RANS for each device|Compare Cd, Cl and wake plots;Optionally test a 1:20 print in a fan tunnel"],
+[2,2,"PCM-Based Battery Thermal Management","AM",0,5,"Li-ion packs overheat during fast charging, cutting life and safety.","Keep cell Tmax below 45 °C using fin-enhanced phase change material.","Latent heat storage,Transient conduction,Enthalpy-porosity method,Heat generation","ANSYS Fluent licence;18650 cell data;MATLAB heat-generation model","Build a 3×3 pack model;Choose PCM and fin layout|Run transient CFD at 1C–3C;Compare with air cooling|Validate against published data;Optimise PCM thickness"],
+[3,0,"3-DOF Servo Pick-and-Place Arm","RF",4200,2,"Industrial arms are far too costly for teaching labs.","Build a 3-DOF arm lifting 100 g with 5 mm repeatability.","Forward and inverse kinematics,Torque calculation,Servo control,Workspace analysis","Arduino Uno;MG996R servos ×4;PLA links;5 V 5 A supply;Gripper kit","Derive kinematics;Model links in Fusion 360|Compute torque at the worst pose;Verify servo choice|Print and assemble;Code IK and test repeatability"],
+[3,1,"Quadruped Walking Robot","FMR",12000,4,"Wheeled robots fail on rough terrain.","Build an 8-DOF quadruped walking at 0.1 m/s on uneven ground.","Gait planning,Leg inverse kinematics,Centre-of-mass stability,Actuator sizing","Raspberry Pi Zero;Servos ×8;LiPo 2S 2200 mAh;PLA/PETG frame;MPU6050 IMU","Choose leg design;Model body and legs|Simulate a trot gait in Simulink;Check torque limits|Print and assemble;Tune gait on flat and sloped terrain"],
+[3,2,"Dynamic Modelling and MPC of a 6-DOF Manipulator","M",0,5,"Computed-torque control degrades under payload uncertainty.","Compare PID, computed-torque and MPC for trajectory tracking.","Lagrangian dynamics,Jacobians,Control theory,Singularity analysis","MATLAB/Simulink with Robotics and Control toolboxes;Open-source arm URDF","Derive Denavit–Hartenberg model;Build rigid-body tree|Implement three controllers;Add payload and friction disturbances|Benchmark tracking error and energy;Write the thesis chapter"],
+[4,0,"Quarter-Car Suspension Ride Simulation","M",0,3,"Poor suspension tuning harms comfort and road holding.","Tune spring and damper to cut body acceleration over speed bumps.","Vibration theory,Damping ratio,Transfer functions,ISO 2631 comfort","MATLAB/Simulink;Vehicle parameter sheet","Derive 2-DOF equations;Build the Simulink model|Apply bump and ISO road profiles;Sweep k and c|Rank settings by RMS acceleration;Pick the best trade-off"],
+[4,1,"Regenerative Braking Kit for an E-Bike","MR",14000,4,"E-bikes waste braking energy as heat.","Recover ≥ 8% energy on a stop-start route with a BLDC hub motor.","Energy conversion,Vehicle dynamics,Motor control,Battery charge limits","BLDC hub motor kit;Regen-capable controller;36 V 10 Ah pack;Current sensor;Arduino logger","Estimate recoverable kinetic energy;Select motor and controller|Simulate braking cycles in Simulink;Set current limits|Fit sensors and logger;Compare range on a fixed 5 km loop"],
+[4,2,"Crashworthy Lightweight EV Chassis","AH",0,5,"EV battery mass demands lighter yet crash-safe structures.","Design a side-impact structure absorbing 20% more energy at equal mass.","Energy absorption,Plasticity,Explicit dynamics,Thin-wall crushing","HyperMesh with LS-DYNA or ANSYS Explicit;HPC workstation;Material cards (DP600, Al6061)","Model baseline rails;Set crash scenario|Run explicit simulations;Vary thickness, section and material|Rank by specific energy absorption;Validate with a tube-crush case from literature"],
+[5,0,"Print Orientation vs Tensile Strength in FDM","F",3500,2,"Layer orientation causes strong anisotropy in printed parts.","Quantify tensile strength of PLA and PETG at 0°, 45° and 90°.","Anisotropy,Tensile testing,Interlayer bonding,ANOVA","PLA and PETG spools;ASTM D638 specimens;Lab tensile test slot;Vernier calliper","Plan the DOE;Design ASTM D638 Type IV coupons|Preview slicing and print time;Predict the strength drop|Print 5 per condition;Test and run ANOVA"],
+[5,1,"Filament Recycling and Extrusion Machine","SR",14500,4,"Print waste fills labs with unusable plastic.","Convert PLA scrap into 1.75 mm filament within ±0.05 mm.","Screw extrusion,Heat transfer,Polymer rheology,Closed-loop control","Extruder screw and barrel;Heater bands ×2;Thermocouples;Arduino Mega;Stepper and gearbox;Hand-cranked shredder","Size screw and barrel;Model machine in SolidWorks|Simulate barrel heat-up;Check motor torque|Fabricate and assemble;Tune PID and log diameter consistency"],
+[5,2,"Taguchi Optimisation of Friction Stir Welding","MS",12000,4,"Weld quality of aluminium alloys depends on interacting speed and feed.","Find parameters that maximise joint strength of AA6061 plates.","Frictional heating,Plastic flow,Taguchi L9 design,Microstructure","AA6061 plates;H13 FSW tool;Machining charges;Tensile testing;Minitab or MATLAB","Select factors and an L9 array;Design tool geometry|Estimate heat input analytically;Predict trends in MATLAB|Weld and test 9 joints;Analyse S/N ratios and confirm"],
+[6,0,"Savonius Wind Turbine Blade Optimisation","SA",3000,3,"Small turbines have low efficiency at low wind speeds.","Raise Cp of a Savonius rotor via overlap ratio and blade profile.","Drag-based aerodynamics,Tip speed ratio,Power coefficient,Unsteady flow","PVC half-pipe blades;Shaft and bearings;Anemometer;Small DC generator","Model 3 rotor profiles;Choose overlap ratio|Run 2D transient CFD;Estimate the Cp curve|Build the best rotor;Measure RPM and voltage in fan wind"],
+[6,1,"Solar-Tracking Parabolic Trough Water Heater","MR",9500,3,"Fixed solar collectors lose output through the day.","Heat 10 L of water by 35 °C with a tracked trough collector.","Solar geometry,Concentration ratio,Heat transfer,Closed-loop tracking","Reflective aluminium sheet;Copper tube absorber;LDR sensors;Arduino;Stepper motor;Thermocouples","Size trough and receiver;Model sun angles|Simulate thermal efficiency in MATLAB;Pick tracking logic|Build and mount;Compare tracked vs fixed over three days"],
+[6,2,"Piezoelectric Footstep Energy Harvesting Tile","SAR",6500,4,"Crowded walkways waste mechanical energy.","Harvest ≥ 0.5 mJ per step using a stacked piezo array.","Piezoelectricity,Vibration energy,Impedance matching,Structural load","Piezo discs ×20;Bridge rectifier and capacitor;Spring-loaded tile frame;Arduino logger;Load cell","Design tile with spring-loaded stack;Pick piezo layout|Simulate stress on discs;Model electrical output|Build tile and rectifier;Log energy over 500 steps"]];
+const DB=RAW.map((r,i)=>({id:i,d:r[0],l:r[1],n:r[2],t:r[3],c:r[4],f:r[5],pb:r[6],ob:r[7],pr:r[8].split(","),bm:r[9].split(";"),rm:r[10].split("|").map(s=>s.split(";"))}));
+const IC={search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',bookmark:'<path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>',shuffle:'<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6"/>',cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+const Ic=({n,f,s=18})=>html`<svg width=${s} height=${s} viewBox="0 0 24 24" fill=${f?"currentColor":"none"} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML=${{__html:IC[n]}}/>`;
+const Dots=({n})=>html`<span className="inline-flex gap-1 items-center" title=${"Difficulty "+n+"/5"}>${[1,2,3,4,5].map(i=>html`<i key=${i} style=${{width:8,height:8,borderRadius:2,background:i<=n?"var(--hot)":"var(--line)"}}/>`)}</span>`;
+const Group=({label,opts,val,set,multi})=>html`<div className="flex flex-wrap items-center gap-1.5"><span className="mono text-[11px] uppercase mut w-full sm:w-28">${label}</span>${opts.map(([k,t])=>html`<button key=${k} className=${"chip "+((multi?val.includes(k):val===k)?"on":"")} onClick=${()=>set(k)}>${t}</button>`)}</div>`;
+function Panel({side,onClose,children}){
+ useEffect(()=>{const k=e=>e.key=="Escape"&&onClose();addEventListener("keydown",k);return()=>removeEventListener("keydown",k)},[]);
+ return html`<div className=${"ov noprint "+(side?"justify-end":"items-end sm:items-center justify-center")} onClick=${onClose}><div className=${"pn overflow-y-auto "+(side?"h-full w-full sm:max-w-md":"w-full sm:max-w-2xl max-h-[92vh] rounded-t-2xl sm:rounded-2xl")} onClick=${e=>e.stopPropagation()}>${children}</div></div>`}
+const Sec=(t,c)=>html`<section className="mb-5"><h3 className="mono text-xs uppercase tracking-wider hot mb-1.5">${t}</h3>${c}</section>`;
+function Detail({p,saved,tog,close}){
+ const ph=["Design","Simulation","Prototyping & Testing"];
+ return html`<${Panel} onClose=${close}>
+ <div className="sticky top-0 z-10 flex items-start gap-3 p-4 sm:p-5" style=${{background:"var(--card)",borderBottom:"1px solid var(--line)"}}>
+  <div className="flex-1"><div className="mono text-xs hot uppercase tracking-wider">${D[p.d]}</div><h2 className="text-xl font-bold leading-tight">${p.n}</h2></div>
+  <button className="btn alt" onClick=${()=>tog(p.id)}><${Ic} n="bookmark" f=${saved}/>${saved?"Saved":"Save"}</button>
+  <button className="btn alt" aria-label="Close" onClick=${close}><${Ic} n="x"/></button></div>
+ <div className="p-4 sm:p-5">
+  <div className="flex flex-wrap gap-2 mb-5 text-sm"><span className="chip">${L[p.l]}</span><span className="chip">Est. cost ${inr(p.c)} · ${B[tier(p.c)].split(" (")[0]}</span><span className="chip inline-flex items-center gap-2">Difficulty <${Dots} n=${p.f}/></span></div>
+  ${Sec("Problem Statement",html`<p>${p.pb}</p>`)}
+  ${Sec("Objective",html`<p>${p.ob}</p>`)}
+  ${Sec("Core Mechanical Principles",html`<div className="flex flex-wrap gap-1.5">${p.pr.map(x=>html`<span key=${x} className="chip">${x}</span>`)}</div>`)}
+  ${Sec("Bill of Materials",html`<p className="text-sm mb-1"><b>Software:</b> ${[...p.t].map(c=>TN[c]).join(", ")}</p><p className="text-sm mb-1"><b>Hardware / Materials:</b></p><ul className="list-disc pl-5 text-sm">${p.bm.map(x=>html`<li key=${x}>${x}</li>`)}</ul>`)}
+  ${Sec("Execution Roadmap",html`<ol className="space-y-3">${p.rm.map((s,i)=>html`<li key=${i} className="flex gap-3"><span className="mono w-7 h-7 shrink-0 rounded-md grid place-items-center text-sm" style=${{background:"var(--btn)",color:"var(--btnfg)"}}>${i+1}</span><div><b>${ph[i]}</b><ul className="list-disc pl-5 text-sm mut">${s.map(x=>html`<li key=${x}>${x}</li>`)}</ul></div></li>`)}</ol>`)}
+ </div><//>`}
+function App(){
+ const [q,setQ]=useState(""),[fd,setFd]=useState(-1),[fl,setFl]=useState(-1),[fb,setFb]=useState(-1),[ft,setFt]=useState([]),[op,setOp]=useState(null),[dr,setDr]=useState(false),[sm,setSm]=useState(false),[ts,setTs]=useState("");
+ const [sl,setSl]=useState(()=>{try{return JSON.parse(localStorage.getItem("mf-sl")||"[]")}catch(e){return[]}});
+ useEffect(()=>{try{localStorage.setItem("mf-sl",JSON.stringify(sl))}catch(e){}},[sl]);
+ const toast=m=>{setTs(m);setTimeout(()=>setTs(""),2400)};
+ const tog=id=>setSl(s=>s.includes(id)?s.filter(x=>x!=id):[...s,id]);
+ const pick=(cur,set)=>k=>set(cur===k?-1:k);
+ const list=useMemo(()=>{const s=q.trim().toLowerCase();return DB.filter(p=>(fd<0||p.d==fd)&&(fl<0||p.l==fl)&&(fb<0||tier(p.c)==fb)&&(!ft.length||ft.some(t=>p.t.includes(t)))&&(!s||(p.n+" "+p.pb+" "+p.pr.join(" ")+" "+[...p.t].map(c=>TN[c]).join(" ")).toLowerCase().includes(s)))},[q,fd,fl,fb,ft]);
+ const rnd=()=>{if(!list.length)return toast("No projects match these filters – loosen them first.");setOp(list[Math.floor(Math.random()*list.length)])};
+ const clear=()=>{setQ("");setFd(-1);setFl(-1);setFb(-1);setFt([])};
+ const items=sl.map(i=>DB[i]).filter(Boolean),total=items.reduce((a,p)=>a+p.c,0);
+ const copy=()=>{const t="MechForge Shortlist\n\n"+items.map((p,i)=>(i+1)+". "+p.n+"\n   "+D[p.d]+" | "+L[p.l]+" | "+inr(p.c)+" | Difficulty "+p.f+"/5\n   "+p.ob).join("\n\n");try{navigator.clipboard.writeText(t).then(()=>toast("Summary copied"),()=>toast("Copy blocked – use Export → PDF"))}catch(e){toast("Copy blocked – use Export → PDF")}};
+ const dirty=q||fd>=0||fl>=0||fb>=0||ft.length;
+ return html`<div>
+ <div className="noprint">
+ <header className="sticky z-40" style=${{top:"env(safe-area-inset-top,0px)",background:"var(--card)",borderBottom:"1px solid var(--line)"}}>
+  <div className="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+   <div className="flex items-center gap-2 flex-1"><span className="w-9 h-9 rounded-lg grid place-items-center" style=${{background:"var(--btn)",color:"var(--btnfg)"}}><${Ic} n="cog" s=${22}/></span><div><div className="font-bold text-lg leading-none">Mech<span className="hot">Forge</span></div><div className="mono text-[10px] mut uppercase tracking-wider">Project idea forge · B.E./B.Tech · M.Tech</div></div></div>
+   <button className="btn alt" onClick=${()=>setDr(true)}><${Ic} n="bookmark" f=${sl.length>0}/><span className="hidden sm:inline">My Shortlist</span><b>${sl.length}</b></button>
+  </div></header>
+ <main className="max-w-6xl mx-auto px-4 py-6">
+  <h1 className="text-2xl sm:text-4xl font-bold tracking-tight">Find your next <span className="hot">mechanical</span> project.</h1>
+  <p className="mut mt-1 mb-5 max-w-xl">${DB.length} curated ideas with BOMs, roadmaps and INR cost estimates. Filter, shuffle, shortlist.</p>
+  <div className="card p-4 space-y-3" style=${{transform:"none"}}>
+   <div className="flex flex-col sm:flex-row gap-2">
+    <label className="flex-1 flex items-center gap-2 px-3 rounded-lg" style=${{border:"1px solid var(--line)"}}><span className="mut"><${Ic} n="search"/></span><input value=${q} onInput=${e=>setQ(e.target.value)} placeholder="Search e.g. heat sink, gait, fatigue…" className="w-full py-2.5 bg-transparent outline-none" style=${{color:"var(--ink)"}}/></label>
+    <button className="btn justify-center" style=${{background:"var(--hot)",color:"#fff"}} onClick=${rnd}><${Ic} n="shuffle"/>Surprise me</button>
+   </div>
+   <${Group} label="Domain" opts=${D.map((t,i)=>[i,t])} val=${fd} set=${pick(fd,setFd)}/>
+   <${Group} label="Academic level" opts=${L.map((t,i)=>[i,t])} val=${fl} set=${pick(fl,setFl)}/>
+   <${Group} label="Tools" multi opts=${Object.entries(TN)} val=${ft} set=${k=>setFt(a=>a.includes(k)?a.filter(x=>x!=k):[...a,k])}/>
+   <${Group} label="Budget" opts=${B.map((t,i)=>[i,t])} val=${fb} set=${pick(fb,setFb)}/>
+  </div>
+  <div className="flex items-center justify-between my-4 text-sm"><span className="mono mut">${list.length} of ${DB.length} projects</span>${dirty?html`<button className="underline hot" onClick=${clear}>Clear filters</button>`:null}</div>
+  ${list.length?html`<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${list.map(p=>html`<article key=${p.id} className="card p-4 cursor-pointer flex flex-col gap-2" onClick=${()=>setOp(p)}>
+   <div className="flex justify-between items-start gap-2"><span className="mono text-[11px] hot uppercase tracking-wide">${D[p.d]}</span><button aria-label="Bookmark" className="p-1 -m-1 mut" onClick=${e=>{e.stopPropagation();tog(p.id)}}><${Ic} n="bookmark" f=${sl.includes(p.id)}/></button></div>
+   <h3 className="font-bold leading-snug">${p.n}</h3><p className="text-sm mut line-clamp-2">${p.pb}</p>
+   <div className="flex flex-wrap gap-1">${[...p.t].map(c=>html`<span key=${c} className="chip" style=${{padding:".1rem .5rem",fontSize:".7rem"}}>${TN[c].split("/")[0]}</span>`)}</div>
+   <div className="mt-auto pt-2 flex items-center justify-between text-sm" style=${{borderTop:"1px dashed var(--line)"}}><span className="mut">${LS[p.l]}</span><b>${inr(p.c)}</b><${Dots} n=${p.f}/></div></article>`)}</div>`:html`<div className="card p-10 text-center mut" style=${{transform:"none"}}>No projects match. Try removing a filter.</div>`}
+ </main>
+ <footer className="text-center text-xs mut pb-8">MechForge · cost figures are rough student-scale estimates, verify local prices.</footer>
+ </div>
+ ${op?html`<${Detail} p=${op} saved=${sl.includes(op.id)} tog=${tog} close=${()=>setOp(null)}/>`:null}
+ ${dr?html`<${Panel} side onClose=${()=>setDr(false)}>
+  <div className="flex items-center gap-2 p-4 sticky top-0" style=${{background:"var(--card)",borderBottom:"1px solid var(--line)"}}><h2 className="flex-1 font-bold text-lg">My Shortlist (${sl.length})</h2><button className="btn alt" aria-label="Close" onClick=${()=>setDr(false)}><${Ic} n="x"/></button></div>
+  <div className="p-4 space-y-2">${items.length?items.map(p=>html`<div key=${p.id} className="card p-3 flex gap-2 items-start" style=${{transform:"none"}}><button className="flex-1 text-left" onClick=${()=>{setDr(false);setOp(p)}}><div className="font-semibold">${p.n}</div><div className="text-xs mut">${D[p.d]} · ${inr(p.c)}</div></button><button aria-label="Remove" className="mut p-1" onClick=${()=>tog(p.id)}><${Ic} n="x" s=${16}/></button></div>`):html`<p className="mut text-center py-10">Nothing saved yet. Tap the bookmark on any project.</p>`}
+  ${items.length?html`<div className="pt-3 flex items-center justify-between"><span className="mono text-sm">Total est. ${inr(total)}</span><button className="btn" onClick=${()=>{setDr(false);setSm(true)}}><${Ic} n="file"/>Printable summary</button></div>`:null}</div><//>`:null}
+ ${ts?html`<div className="noprint fixed left-1/2 -translate-x-1/2 bottom-6 z-[80] btn" style=${{boxShadow:"0 6px 20px rgba(0,0,0,.3)"}}>${ts}</div>`:null}
+ ${sm?html`<div className="sumview"><div className="noprint flex flex-wrap gap-2 mb-4 items-center"><button className="btn" onClick=${()=>setSm(false)}>← Back</button><button className="btn alt" style=${{background:"#fff",color:"#111"}} onClick=${copy}>Copy as text</button><span className="text-sm" style=${{color:"#555"}}>To save as PDF: Export → PDF in the artifact menu (or Ctrl/Cmd+P if downloaded).</span></div>
+  <h1 className="text-2xl font-bold">MechForge – Shortlisted Projects</h1><p className="mb-4" style=${{color:"#555"}}>${items.length} projects · total estimated cost ${inr(total)}</p>
+  ${items.map((p,i)=>html`<div key=${p.id} className="mb-4 pb-3" style=${{borderBottom:"1px solid #ccc",breakInside:"avoid"}}><h2 className="font-bold text-lg">${i+1}. ${p.n}</h2><div className="text-sm" style=${{color:"#555"}}>${D[p.d]} · ${L[p.l]} · ${inr(p.c)} · Difficulty ${p.f}/5 · ${[...p.t].map(c=>TN[c]).join(", ")}</div><p className="text-sm mt-1"><b>Problem:</b> ${p.pb}</p><p className="text-sm"><b>Objective:</b> ${p.ob}</p><p className="text-sm"><b>Roadmap:</b> ${p.rm.map((s,k)=>["Design","Simulation","Prototype & Test"][k]+": "+s.join("; ")).join(" → ")}</p></div>`)}</div>`:null}
+ </div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
+</script>
+</body>
+</html>
